@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn audit(Grid, Array[Meter]) -> Result[Site, String]
+
 pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 // Errors
@@ -49,6 +51,20 @@ pub(all) struct Peak {
 pub(all) enum ReadingUnit {
   Watt
   WattHour
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Share {
+  id : String
+  summary : Summary
+  at_site_peak_wm : Int64?
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Site {
+  simultaneous : Summary
+  meters : Array[Share]
+  separate_total_wm : Int64?
 }
 
 #derive(Eq, @json.ToJson)
