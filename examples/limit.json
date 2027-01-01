@@ -1,0 +1,26 @@
+{
+  "grid": {
+    "start": 0,
+    "count": 6,
+    "interval": 5,
+    "window": 15,
+    "step": 5,
+    "anchor": 0
+  },
+  "meters": [
+    {
+      "id": "车间",
+      "unit": "W",
+      "readings": [
+        0,
+        0,
+        12000,
+        12000,
+        12000,
+        0
+      ]
+    }
+  ],
+  "at": 5,
+  "limit_w": 8000
+}

@@ -15,8 +15,10 @@ pub(all) struct Site {
 }
 
 ///|
-/// 在同一时间格上叠加。时段内任意一路缺读时，该时段不参与站点排名。
-pub fn audit(grid : Grid, meters : Array[Meter]) -> Result[Site, String] {
+fn assemble(
+  grid : Grid,
+  meters : Array[Meter],
+) -> Result[(Layout, Array[Int64], Array[Array[Int64]]), String] {
   let layout = match grid.layout() {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -46,6 +48,16 @@ pub fn audit(grid : Grid, meters : Array[Meter]) -> Result[Site, String] {
         aggregate[i] += v
       }
     }
+  }
+  Ok((layout, aggregate, columns))
+}
+
+///|
+/// 在同一时间格上叠加。时段内任意一路缺读时，该时段不参与站点排名。
+pub fn audit(grid : Grid, meters : Array[Meter]) -> Result[Site, String] {
+  let (layout, aggregate, columns) = match assemble(grid, meters) {
+    Ok(q) => q
+    Err(e) => return Err(e)
   }
   let simultaneous = sweep(grid, layout, aggregate)
   let shares = []

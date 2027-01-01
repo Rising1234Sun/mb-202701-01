@@ -99,7 +99,7 @@ pub fn report(input : String, csv? : String) -> Result[Json, String] {
   for k, v in fields {
     guard !(v is Null) else { return Err("字段 \{k} 不能为空") }
     match k {
-      "grid" | "meters" | "csv" | "ids" | "at" => ()
+      "grid" | "meters" | "csv" | "ids" | "at" | "limit_w" => ()
       _ => return Err("不支持字段 \{k}")
     }
   }
@@ -157,7 +157,24 @@ pub fn report(input : String, csv? : String) -> Result[Json, String] {
       }
     _ => return Err("at 必须为候选起始分钟")
   }
+  let events : Json = match fields.get("limit_w") {
+    None => @json.null
+    Some(Number(value, ..)) => {
+      let limit = value.to_int()
+      let f = match excursions(fixed_grid, data.meters, limit) {
+        Ok(v) => v
+        Err(e) => return Err(e)
+      }
+      let r = match excursions(grid, data.meters, limit) {
+        Ok(v) => v
+        Err(e) => return Err(e)
+      }
+      { "limit_w": Json(limit), "fixed": Json(f), "rolling": Json(r) }
+    }
+    _ => return Err("limit_w 须为非负整数瓦")
+  }
   Ok({
+    "events": events,
     "grid": Json(grid),
     "source": Json(source),
     "fixed_layout": Json(fixed),

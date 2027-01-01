@@ -63,12 +63,14 @@ fn convert(g : Grid, m : Meter) -> Result[Array[Int64], String] {
 
 ///|
 /// 只在完整的窗口结尾比较能量。负值只标记内部缺测，永远不参与求和。
-fn sweep(g : Grid, l : Layout, values : Array[Int64]) -> Summary {
+fn visit(
+  g : Grid,
+  l : Layout,
+  values : Array[Int64],
+  f : (Int32, Int64) -> Unit,
+) -> Unit {
   let mut total = 0L
   let mut absent = 0
-  let mut valid = 0
-  let mut best = -1L
-  let starts = []
   for i in l.offset..<values.length() {
     if values[i] < 0L {
       absent += 1
@@ -87,15 +89,25 @@ fn sweep(g : Grid, l : Layout, values : Array[Int64]) -> Summary {
     if left < l.offset || (left - l.offset) % l.stride != 0 || absent != 0 {
       continue
     }
+    f(g.start + left * g.interval, total)
+  }
+}
+
+///|
+fn sweep(g : Grid, l : Layout, values : Array[Int64]) -> Summary {
+  let mut valid = 0
+  let mut best = -1L
+  let starts = []
+  visit(g, l, values, (at, total) => {
     valid += 1
     if total > best {
       best = total
       starts.clear()
     }
     if total == best {
-      starts.push(g.start + left * g.interval)
+      starts.push(at)
     }
-  }
+  })
   let peak = if valid == 0 {
     None
   } else {
