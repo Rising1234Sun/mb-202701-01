@@ -1,7 +1,12 @@
 // Generated file, DON'T EDIT IT
 package "Rising1234Sun/meterpeak"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
+pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 // Errors
 
@@ -24,6 +29,33 @@ pub(all) struct Layout {
   stride : Int32
   windows : Int32
   unused_tail : Int32
+}
+
+#derive(Eq)
+pub(all) struct Meter {
+  id : String
+  unit : ReadingUnit
+  readings : Array[Int32?]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Peak {
+  watt_minutes : Int64
+  average_w : Double
+  starts : Array[Int32]
+}
+
+#derive(Eq)
+pub(all) enum ReadingUnit {
+  Watt
+  WattHour
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Summary {
+  eligible : Int32
+  valid : Int32
+  peak : Peak?
 }
 
 // Type aliases
