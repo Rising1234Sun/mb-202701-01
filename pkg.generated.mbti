@@ -14,6 +14,8 @@ pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 pub fn read_csv(Grid, Array[String], String) -> Result[Import, String]
 
+pub fn trace(Grid, Import, Int32) -> Result[Window, String]
+
 // Errors
 
 // Types and methods
@@ -23,6 +25,14 @@ pub(all) struct Contrast {
   rolling : Site
   delta_wm : Int64?
   gaps : Array[Gap]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Evidence {
+  id : String
+  watt_minutes : Int64?
+  lines : Array[Int32?]
+  missing : Array[Int32]
 }
 
 #derive(Eq, @json.ToJson)
@@ -97,6 +107,14 @@ pub(all) struct Summary {
   eligible : Int32
   valid : Int32
   peak : Peak?
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Window {
+  start : Int32
+  stop : Int32
+  average_w : Double?
+  sources : Array[Evidence]
 }
 
 // Type aliases
