@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 464" width="980" height="464" role="img" aria-labelledby="title desc"><title id="title">同样的用电，两种窗口，两种结论</title><desc id="desc">固定窗口峰值低于 7.5 kW，滚动窗口超过阈值。</desc><rect width="980" height="464" rx="18" fill="#f9faf6"/><g font-family="system-ui, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#123b37">
+<text x="38" y="51" font-size="26" font-weight="700" fill="#123b37" text-anchor="start">同一批用电记录，峰值为何不同？</text>
+<text x="941" y="49" font-size="16" font-weight="500" fill="#496660" text-anchor="end">2007.01.21   /   30 分钟</text>
+<rect x="138" y="252" width="600" height="1" rx="0" fill="#dce4df"/>
+<text x="110" y="257" font-size="14" font-weight="450" fill="#496660" text-anchor="end">0 kW</text>
+<rect x="138" y="172" width="600" height="1" rx="0" fill="#dce4df"/>
+<text x="110" y="177" font-size="14" font-weight="450" fill="#496660" text-anchor="end">5 kW</text>
+<rect x="138" y="91" width="600" height="1" rx="0" fill="#dce4df"/>
+<text x="110" y="96" font-size="14" font-weight="450" fill="#496660" text-anchor="end">10 kW</text>
+<rect x="140" y="147" width="16" height="105" rx="2" fill="#8aa8ab"/>
+<rect x="160" y="149" width="16" height="103" rx="2" fill="#8aa8ab"/>
+<rect x="180" y="149" width="16" height="103" rx="2" fill="#8aa8ab"/>
+<rect x="200" y="148" width="16" height="104" rx="2" fill="#8aa8ab"/>
+<rect x="220" y="124" width="16" height="128" rx="2" fill="#8aa8ab"/>
+<rect x="240" y="125" width="16" height="127" rx="2" fill="#8aa8ab"/>
+<rect x="260" y="128" width="16" height="124" rx="2" fill="#8aa8ab"/>
+<rect x="280" y="124" width="16" height="128" rx="2" fill="#8aa8ab"/>
+<rect x="300" y="130" width="16" height="122" rx="2" fill="#8aa8ab"/>
+<rect x="320" y="124" width="16" height="128" rx="2" fill="#8aa8ab"/>
+<rect x="340" y="123" width="16" height="129" rx="2" fill="#8aa8ab"/>
+<rect x="360" y="124" width="16" height="128" rx="2" fill="#8aa8ab"/>
+<rect x="380" y="124" width="16" height="128" rx="2" fill="#8aa8ab"/>
+<rect x="400" y="126" width="16" height="126" rx="2" fill="#8aa8ab"/>
+<rect x="420" y="127" width="16" height="125" rx="2" fill="#8aa8ab"/>
+<rect x="440" y="128" width="16" height="124" rx="2" fill="#8aa8ab"/>
+<rect x="460" y="139" width="16" height="113" rx="2" fill="#8aa8ab"/>
+<rect x="480" y="137" width="16" height="115" rx="2" fill="#8aa8ab"/>
+<rect x="500" y="128" width="16" height="124" rx="2" fill="#8aa8ab"/>
+<rect x="520" y="130" width="16" height="122" rx="2" fill="#8aa8ab"/>
+<rect x="540" y="144" width="16" height="108" rx="2" fill="#8aa8ab"/>
+<rect x="560" y="127" width="16" height="125" rx="2" fill="#8aa8ab"/>
+<rect x="580" y="136" width="16" height="116" rx="2" fill="#8aa8ab"/>
+<rect x="600" y="145" width="16" height="107" rx="2" fill="#8aa8ab"/>
+<rect x="620" y="127" width="16" height="125" rx="2" fill="#8aa8ab"/>
+<rect x="640" y="140" width="16" height="112" rx="2" fill="#8aa8ab"/>
+<rect x="660" y="136" width="16" height="116" rx="2" fill="#8aa8ab"/>
+<rect x="680" y="126" width="16" height="126" rx="2" fill="#8aa8ab"/>
+<rect x="700" y="143" width="16" height="109" rx="2" fill="#8aa8ab"/>
+<rect x="720" y="128" width="16" height="124" rx="2" fill="#8aa8ab"/>
+<path d="M138 131 H746" stroke="#a54820" stroke-width="2" stroke-dasharray="5 4" />
+<text x="770" y="136" font-size="17" font-weight="650" fill="#a54820" text-anchor="start">演示阈值 7.5 kW</text>
+<text x="138" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:30</text>
+<text x="238" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:35</text>
+<text x="338" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:40</text>
+<text x="438" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:45</text>
+<text x="538" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:50</text>
+<text x="638" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">20:55</text>
+<text x="738" y="276" font-size="14" font-weight="500" fill="#496660" text-anchor="middle">21:00</text>
+<text x="36" y="322" font-size="16" font-weight="600" fill="#123b37" text-anchor="start">固定窗口</text>
+<rect x="138" y="298" width="600" height="36" rx="5" fill="#e4ebe7"/>
+<rect x="138" y="298" width="300" height="36" rx="5" fill="#136860"/>
+<text x="288" y="322" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">20:30  –  20:45</text>
+<text x="770" y="322" font-size="21" font-weight="650" fill="#136860" text-anchor="start">7.4927 kW</text>
+<text x="36" y="376" font-size="16" font-weight="600" fill="#123b37" text-anchor="start">滚动窗口</text>
+<rect x="138" y="352" width="600" height="36" rx="5" fill="#e4ebe7"/>
+<rect x="238" y="352" width="300" height="36" rx="5" fill="#a54820"/>
+<text x="388" y="376" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">20:35  –  20:50</text>
+<text x="770" y="376" font-size="21" font-weight="650" fill="#a54820" text-anchor="start">7.7148 kW</text>
+<text x="36" y="432" font-size="14" font-weight="450" fill="#496660" text-anchor="start">UCI 235  ·  Hebrail &amp; Berard  ·  CC BY 4.0     /     上图为分钟平均功率，色带标出两种口径的最高 15 分钟。</text>
+</g></svg>
