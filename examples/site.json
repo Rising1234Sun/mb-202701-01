@@ -1,0 +1,15 @@
+{
+  "grid": {
+    "start": 0,
+    "count": 6,
+    "interval": 5,
+    "window": 15,
+    "step": 5,
+    "anchor": 0
+  },
+  "ids": [
+    "车间",
+    "充电区"
+  ],
+  "at": 10
+}

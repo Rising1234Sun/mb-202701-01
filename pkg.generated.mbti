@@ -14,7 +14,7 @@ pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 pub fn read_csv(Grid, Array[String], String) -> Result[Import, String]
 
-pub fn report(String) -> Result[@json.Json, String]
+pub fn report(String, csv? : String) -> Result[@json.Json, String]
 
 pub fn trace(Grid, Import, Int32) -> Result[Window, String]
 

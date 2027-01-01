@@ -77,7 +77,7 @@ fn first(
 
 ///|
 /// 接受 grid 与 meters，或 grid、ids 和 csv。可指定 at 回查一个滚动窗口。
-pub fn report(input : String) -> Result[Json, String] {
+pub fn report(input : String, csv? : String) -> Result[Json, String] {
   guard input.length() <= 64000000 else { return Err("输入过大") }
   let root = @json.parse(
     input,
@@ -102,6 +102,12 @@ pub fn report(input : String) -> Result[Json, String] {
       "grid" | "meters" | "csv" | "ids" | "at" => ()
       _ => return Err("不支持字段 \{k}")
     }
+  }
+  if csv is Some(s) {
+    guard !fields.contains("csv") else {
+      return Err("CSV 输入只能指定一次")
+    }
+    fields["csv"] = Json(s)
   }
   let grid : Grid = @json.from_json(Json::object(spec)) catch {
     _ => return Err("grid 字段无效")

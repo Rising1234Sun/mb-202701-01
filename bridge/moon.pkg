@@ -1,0 +1,9 @@
+import {
+  "Rising1234Sun/meterpeak",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "cjs" } },
+)

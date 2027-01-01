@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/env",
+  "Rising1234Sun/meterpeak",
+}
+
+pkgtype(kind: "executable")

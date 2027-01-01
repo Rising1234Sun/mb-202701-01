@@ -120,3 +120,18 @@ test "拒绝在数组中混用非整数、未知单位或未知键" {
     )
   }
 }
+
+///|
+test "文件模式不用在 JSON 里转义 CSV，且不允许两个数据源" {
+  let cfg = "{\"grid\":" + json_grid() + ",\"ids\":[\"A\"]}"
+  let rows = csv("5,A,Wh,100\n10,A,Wh,200\n0,A,Wh,700")
+  let r = @meterpeak.report(cfg, csv=rows).unwrap()
+  assert_true(r is { "first_rolling": { "average_w": 4000, .. }, .. })
+  assert_true(
+    @meterpeak.report(
+      "{\"grid\":" + json_grid() + ",\"ids\":[\"A\"],\"csv\":\"\"}",
+      csv=rows,
+    )
+    is Err(_),
+  )
+}

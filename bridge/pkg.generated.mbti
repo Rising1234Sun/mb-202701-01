@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "Rising1234Sun/meterpeak/bridge"
+
+// Values
+pub fn run(String) -> String
+
+pub fn with_csv(String, String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
