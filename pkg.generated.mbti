@@ -8,11 +8,28 @@ import {
 // Values
 pub fn audit(Grid, Array[Meter]) -> Result[Site, String]
 
+pub fn compare(Grid, Array[Meter]) -> Result[Contrast, String]
+
 pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @json.ToJson)
+pub(all) struct Contrast {
+  fixed : Site
+  rolling : Site
+  delta_wm : Int64?
+  gaps : Array[Gap]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Gap {
+  id : String
+  start : Int32
+  stop : Int32
+}
+
 #derive(Eq)
 pub(all) struct Grid {
   start : Int32
