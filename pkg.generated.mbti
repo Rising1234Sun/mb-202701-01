@@ -12,6 +12,8 @@ pub fn compare(Grid, Array[Meter]) -> Result[Contrast, String]
 
 pub fn measure(Grid, Meter) -> Result[Summary, String]
 
+pub fn read_csv(Grid, Array[String], String) -> Result[Import, String]
+
 // Errors
 
 // Types and methods
@@ -40,6 +42,12 @@ pub(all) struct Grid {
   anchor : Int32
 }
 pub fn Grid::layout(Self) -> Result[Layout, String]
+
+#derive(Eq)
+pub(all) struct Import {
+  meters : Array[Meter]
+  lines : Array[Array[Int32?]]
+}
 
 #derive(Eq)
 pub(all) struct Layout {
