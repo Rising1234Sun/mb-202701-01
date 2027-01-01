@@ -1,0 +1,31 @@
+// Generated file, DON'T EDIT IT
+package "Rising1234Sun/meterpeak"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) struct Grid {
+  start : Int32
+  count : Int32
+  interval : Int32
+  window : Int32
+  step : Int32
+  anchor : Int32
+}
+pub fn Grid::layout(Self) -> Result[Layout, String]
+
+#derive(Eq)
+pub(all) struct Layout {
+  offset : Int32
+  size : Int32
+  stride : Int32
+  windows : Int32
+  unused_tail : Int32
+}
+
+// Type aliases
+
+// Traits
