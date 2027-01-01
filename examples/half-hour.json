@@ -1,0 +1,12 @@
+{
+  "grid": {
+    "start": 1230,
+    "count": 30,
+    "interval": 1,
+    "window": 15,
+    "step": 5,
+    "anchor": 0
+  },
+  "ids": ["house"],
+  "limit_w": 7500
+}
