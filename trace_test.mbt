@@ -29,3 +29,17 @@ test "拒绝越界、未对齐或来源形状无效的请求" {
   }
   assert_true(@meterpeak.trace(grid(), { ..d, lines: [], }, 0) is Err(_))
 }
+
+///|
+test "不能把已导入的同一批行平移到其他日期" {
+  let d = @meterpeak.read_csv(grid(), ["A"], csv("0,A,W,5")).unwrap()
+  assert_true(@meterpeak.trace({ ..grid(), start: 60, }, d, 60) is Err(_))
+  assert_true(@meterpeak.trace({ ..grid(), interval: 1, }, d, 0) is Err(_))
+}
+
+///|
+test "库调用方改动行数组后不会把空来源当成实测数据" {
+  let d = @meterpeak.read_csv(grid(), ["A"], csv("0,A,W,5")).unwrap()
+  d.lines[0][0] = None
+  assert_true(@meterpeak.trace(grid(), d, 0) is Err(_))
+}

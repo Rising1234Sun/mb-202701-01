@@ -23,6 +23,9 @@ pub fn trace(grid : Grid, data : Import, at : Int32) -> Result[Window, String] {
     Err(e) => return Err(e)
     Ok(v) => v
   }
+  guard grid.start == data.start && grid.interval == data.interval else {
+    return Err("采样起点和间隔与导入时不一致")
+  }
   guard data.meters.length() >= 1 &&
     data.meters.length() <= 512 &&
     data.lines.length() == data.meters.length() &&
@@ -56,6 +59,12 @@ pub fn trace(grid : Grid, data : Import, at : Int32) -> Result[Window, String] {
     let lines = []
     for i in k..<(k + layout.size) {
       let n = data.lines[j][i]
+      if n is Some(num) && num < 1 {
+        return Err("行号必须为正数")
+      }
+      if values[i] >= 0L && n == None {
+        return Err("非空读数缺少来源")
+      }
       lines.push(n)
       if values[i] < 0L {
         missing.push(grid.start + i * grid.interval)

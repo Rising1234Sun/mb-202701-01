@@ -2,6 +2,8 @@
 /// lines 与 meters 同序，元素为从 1 开始的 CSV 原始行号。没有这一行时为 None。
 #derive(Eq)
 pub(all) struct Import {
+  start : Int32
+  interval : Int32
   meters : Array[Meter]
   lines : Array[Array[Int32?]]
 }
@@ -119,5 +121,5 @@ pub fn read_csv(
     }
     meters.push(Meter::{ id, unit, readings: data[i], })
   }
-  Ok({ meters, lines, })
+  Ok({ start: grid.start, interval: grid.interval, meters, lines, })
 }

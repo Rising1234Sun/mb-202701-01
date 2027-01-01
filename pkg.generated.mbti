@@ -55,6 +55,8 @@ pub fn Grid::layout(Self) -> Result[Layout, String]
 
 #derive(Eq)
 pub(all) struct Import {
+  start : Int32
+  interval : Int32
   meters : Array[Meter]
   lines : Array[Array[Int32?]]
 }
