@@ -14,6 +14,8 @@ pub fn measure(Grid, Meter) -> Result[Summary, String]
 
 pub fn read_csv(Grid, Array[String], String) -> Result[Import, String]
 
+pub fn report(String) -> Result[@json.Json, String]
+
 pub fn trace(Grid, Import, Int32) -> Result[Window, String]
 
 // Errors
@@ -27,13 +29,14 @@ pub(all) struct Contrast {
   gaps : Array[Gap]
 }
 
-#derive(Eq, @json.ToJson)
+#derive(Eq)
 pub(all) struct Evidence {
   id : String
   watt_minutes : Int64?
   lines : Array[Int32?]
   missing : Array[Int32]
 }
+pub impl @json.ToJson for Evidence
 
 #derive(Eq, @json.ToJson)
 pub(all) struct Gap {
@@ -42,7 +45,7 @@ pub(all) struct Gap {
   stop : Int32
 }
 
-#derive(Eq)
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub(all) struct Grid {
   start : Int32
   count : Int32
@@ -61,7 +64,7 @@ pub(all) struct Import {
   lines : Array[Array[Int32?]]
 }
 
-#derive(Eq)
+#derive(Eq, @json.ToJson)
 pub(all) struct Layout {
   offset : Int32
   size : Int32

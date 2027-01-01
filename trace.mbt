@@ -1,10 +1,28 @@
 ///|
-#derive(Eq, ToJson)
+#derive(Eq)
 pub(all) struct Evidence {
   id : String
   watt_minutes : Int64?
   lines : Array[Int32?]
   missing : Array[Int32]
+}
+
+///|
+fn[T : ToJson] nullable(v : T?) -> Json {
+  match v {
+    Some(x) => Json(x)
+    None => @json.null
+  }
+}
+
+///|
+pub impl ToJson for Evidence with fn to_json(self) {
+  {
+    "id": Json(self.id),
+    "watt_minutes": nullable(self.watt_minutes),
+    "lines": Json(self.lines.map(v => nullable(v))),
+    "missing": Json(self.missing),
+  }
 }
 
 ///|

@@ -1,6 +1,6 @@
 ///|
 /// 所有时间都是同一时基上的整数分钟。每条读数覆盖 [起点, 起点 + interval)。
-#derive(Eq)
+#derive(Eq, ToJson, FromJson)
 pub(all) struct Grid {
   start : Int32
   count : Int32
@@ -11,7 +11,7 @@ pub(all) struct Grid {
 }
 
 ///|
-#derive(Eq)
+#derive(Eq, ToJson)
 pub(all) struct Layout {
   offset : Int32
   size : Int32
